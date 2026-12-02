@@ -1,11 +1,11 @@
 import { createRequire } from "node:module"
 
 import { fixupPluginRules } from "@eslint/compat"
+import jm from "@josephmark/eslint-config"
 import eslintConfigPrettier from "eslint-config-prettier"
 import eslintPluginJsxA11y from "eslint-plugin-jsx-a11y"
 import eslintPluginReact from "eslint-plugin-react"
 import eslintPluginReactHooks from "eslint-plugin-react-hooks"
-import jm from "@josephmark/eslint-config"
 
 const require = createRequire(import.meta.url)
 
@@ -17,8 +17,7 @@ const airbnbReactA11y = require("eslint-config-airbnb/rules/react-a11y")
 // React and its routers come first, then other packages, then internal aliases grouped by role
 const reactImportOrderPathGroups = [
   // React at the very top
-  { pattern: "react", group: "builtin", position: "before" },
-  { pattern: "react-dom{,/**}", group: "builtin", position: "before" },
+  { pattern: "react{,-dom}{,/**}", group: "builtin", position: "before" },
   // Routing straight after React
   { pattern: "react-router{,-dom}", group: "builtin", position: "after" },
   // Project-level vendor wrappers sit with external packages
@@ -32,6 +31,11 @@ const reactImportOrderPathGroups = [
 
 /** @type {import("eslint").Linter.Config[]} */
 export default [
+  {
+    name: "@josephmark/eslint-config-react:files",
+    // ESLint only lints .js/.mjs/.cjs out of the box (and typescript-eslint adds .ts/.tsx etc.)
+    files: ["**/*.jsx"],
+  },
   {
     name: "@josephmark/eslint-config-react:airbnb",
     plugins: {
