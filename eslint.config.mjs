@@ -14,6 +14,22 @@ const require = createRequire(import.meta.url)
 const airbnbReact = require("eslint-config-airbnb/rules/react")
 const airbnbReactA11y = require("eslint-config-airbnb/rules/react-a11y")
 
+// React and its routers come first, then other packages, then internal aliases grouped by role
+const reactImportOrderPathGroups = [
+  // React at the very top
+  { pattern: "react", group: "builtin", position: "before" },
+  { pattern: "react-dom{,/**}", group: "builtin", position: "before" },
+  // Routing straight after React
+  { pattern: "react-router{,-dom}", group: "builtin", position: "after" },
+  // Project-level vendor wrappers sit with external packages
+  { pattern: "@/lib/**", group: "external", position: "after" },
+  // Internal: utils & hooks, then components, then icons
+  { pattern: "@/utils/**", group: "internal", position: "before" },
+  { pattern: "@/hooks/**", group: "internal", position: "before" },
+  { pattern: "@/components/**", group: "internal", position: "before" },
+  { pattern: "@/icons/**", group: "internal", position: "before" },
+]
+
 /** @type {import("eslint").Linter.Config[]} */
 export default [
   {
@@ -56,6 +72,21 @@ export default [
       "react/function-component-definition": "off",
       "react/display-name": ["off"],
       "jsx-a11y/label-has-associated-control": ["error", { assert: "either" }],
+    },
+  },
+  {
+    name: "@josephmark/eslint-config-react:import-order",
+    rules: {
+      "import/order": [
+        "warn",
+        {
+          groups: ["builtin", "external", "internal", ["parent", "sibling", "index"], "object", "type"],
+          pathGroups: reactImportOrderPathGroups,
+          pathGroupsExcludedImportTypes: ["builtin"],
+          alphabetize: { order: "asc", caseInsensitive: true },
+          "newlines-between": "always",
+        },
+      ],
     },
   },
   {
