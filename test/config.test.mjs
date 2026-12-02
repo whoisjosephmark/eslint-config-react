@@ -1,8 +1,6 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-// Node ESM needs the file extension
-// eslint-disable-next-line import/extensions
 import { fix, lint, messagesFor, ruleIds, source } from "./helpers.mjs"
 
 describe("config", () => {

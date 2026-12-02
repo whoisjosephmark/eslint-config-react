@@ -3,6 +3,9 @@
   "version": "1.2.1",
   "description": "The Josephmark team's React/Typescript linter config",
   "main": "eslint.config.mjs",
+  "files": [
+    "eslint.config.mjs"
+  ],
   "scripts": {
     "test": "eslint --ignore-pattern \"test/fixtures/**\" . && node --test \"test/*.test.mjs\""
   },
