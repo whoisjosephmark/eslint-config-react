@@ -18,3 +18,7 @@ export default [
   // Add any additional rules here
 ]
 ```
+
+## Compatibility
+
+Requires ESLint 9 or 10 with a flat config (`eslint.config.js` / `eslint.config.mjs`).

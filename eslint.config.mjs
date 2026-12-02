@@ -1,34 +1,43 @@
-import { FlatCompat } from "@eslint/eslintrc"
-import { fixupConfigRules, fixupPluginRules } from "@eslint/compat"
-import js from "@eslint/js"
-import path from "node:path"
-import { fileURLToPath } from "node:url"
+import { createRequire } from "node:module"
 
+import { fixupPluginRules } from "@eslint/compat"
 import eslintConfigPrettier from "eslint-config-prettier"
+import eslintPluginJsxA11y from "eslint-plugin-jsx-a11y"
+import eslintPluginReact from "eslint-plugin-react"
 import eslintPluginReactHooks from "eslint-plugin-react-hooks"
 import jm from "@josephmark/eslint-config"
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
+const require = createRequire(import.meta.url)
 
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-  recommendedConfig: js.configs.recommended,
-  allConfig: js.configs.all,
-})
+// eslint-config-airbnb only ships legacy (eslintrc) configs, so we pull its rule sets in directly
+// instead of going through FlatCompat. The base airbnb rules come from @josephmark/eslint-config.
+const airbnbReact = require("eslint-config-airbnb/rules/react")
+const airbnbReactA11y = require("eslint-config-airbnb/rules/react-a11y")
 
-const airbnbConfig = fixupConfigRules(compat.extends("airbnb"))
-const noImportConfig = airbnbConfig.filter(({ plugins }) => !plugins?.import)
-
-/** @type {import("eslint").Linter.FlatConfig[]} */
+/** @type {import("eslint").Linter.Config[]} */
 export default [
-  ...noImportConfig,
+  {
+    name: "@josephmark/eslint-config-react:airbnb",
+    plugins: {
+      // These plugins don't officially support ESLint 10 yet, so shim any removed APIs they rely on
+      react: fixupPluginRules(eslintPluginReact),
+      "jsx-a11y": fixupPluginRules(eslintPluginJsxA11y),
+    },
+    settings: {
+      react: airbnbReact.settings.react,
+      propWrapperFunctions: airbnbReact.settings.propWrapperFunctions,
+    },
+    rules: {
+      ...airbnbReact.rules,
+      ...airbnbReactA11y.rules,
+    },
+  },
   eslintConfigPrettier,
   ...jm,
   {
     name: "@josephmark/eslint-config-react:hooks",
     plugins: {
-      "react-hooks": fixupPluginRules(eslintPluginReactHooks),
+      "react-hooks": eslintPluginReactHooks,
     },
     rules: {
       "react-hooks/rules-of-hooks": "error",
