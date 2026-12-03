@@ -1,0 +1,11 @@
+{
+  "name": "fixture-project",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "react": "*",
+    "react-dom": "*",
+    "react-router": "*",
+    "typescript": "*"
+  }
+}
