@@ -1,6 +1,6 @@
 {
   "name": "@josephmark/eslint-config-react",
-  "version": "1.2.1",
+  "version": "2.0.0",
   "description": "The Josephmark team's React/Typescript linter config",
   "main": "eslint.config.mjs",
   "files": [
